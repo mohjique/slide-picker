@@ -3,7 +3,7 @@
 const CATS = [
  {
   "name": "Housekeeping",
-  "thought": "They need the big picture before the detail.",
+  "thought": "I need to get the deck set up before the argument starts.",
   "types": [
    {
     "n": 1,
