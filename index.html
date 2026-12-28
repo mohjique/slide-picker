@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>180DC slide picker</title>
+<meta name="claude:search" content="A visual slide type picker and prompt builder for consultants. Pick the thought in your head from nine prompts, choose from 53 slide types with green and cream thumbnails, see the matching slide in the 180DC library deck, then copy a ready-made prompt with your details and a theme guide to paste into any AI tool. Also known as a slide archetype gallery, chart chooser or slide prompt generator.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffbf1,#1a1d18);--ink:light-dark(#33383b,#f1eee4);--soft:light-dark(#5d6266,#b9bbb2);--tile:light-dark(#efebdf,#2a2f27);--field:light-dark(#fff,#1f231d);--green:light-dark(#3f6b17,#a9d277);--hero:light-dark(#66a527,#3d5c1c);--act:light-dark(#3f6b17,#8fc257);--on:light-dark(#fffbf1,#1a1d18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lato,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+h1,h2,h3,p{margin:0}button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.btn{display:inline-block;border:0;border-radius:8px;background:var(--act);color:var(--on);font-weight:700;padding:10px 18px;min-height:44px;cursor:pointer;text-decoration:none}
+.txt{border:0;background:none;color:var(--green);font-weight:700;min-height:44px;padding:0 4px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--hero);color:#fffbf1;padding-block:clamp(26px,4vw,48px)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;font-weight:900}
+header p{font-size:18px;font-weight:700;margin:8px 0 20px}
+#th{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+@media(min-width:1000px){#th{grid-template-columns:repeat(3,1fr)}}
+#th button{border:0;border-radius:10px;background:#fffbf1;color:#33383b;text-align:left;padding:12px 14px;min-height:64px;cursor:pointer;font-weight:700;line-height:1.3}
+#th small{display:block;font-size:14px;font-weight:400;color:#5d6266;margin-top:2px}
+#th button:hover{background:#e6f0d8}
+#th button[aria-pressed=true]{background:#2f4a12;color:#fffbf1}#th button[aria-pressed=true] small{color:#dce8c9}
+@media(max-width:600px){#th button{min-height:0;padding:9px 12px}}
+</style>
+<header><div class="in"><h1>Slide picker</h1><p>Which thought is in your head?</p><div id="th"></div></div></header>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:18px 0}
+#q{flex:1 1 220px;min-height:44px;border:0;border-radius:8px;background:var(--tile);padding:8px 14px}
+::placeholder{color:var(--soft);opacity:1}
+#n{color:var(--soft);font-size:15px}
+section{padding-top:34px}
+h2{font-size:24px;line-height:1.15;font-weight:900}
+section h2+p{color:var(--soft);margin:3px 0 14px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+@media(min-width:900px){.g{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+.card{background:var(--tile);border-radius:10px;padding:9px 9px 12px;display:flex;flex-direction:column;color:inherit;text-decoration:none;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card svg{display:block;width:100%;height:auto;border-radius:5px;background:#fffbf1;margin-bottom:9px}
+h3{font-size:16px;line-height:1.25;font-weight:700}
+.card p{font-size:14px;line-height:1.4;color:var(--soft);margin:3px 0 8px}
+.card div{margin-top:auto;font-size:13px;font-weight:700;color:var(--green)}
+#none{padding-block:40px;font-size:18px}
+footer{margin-top:48px;padding-block:26px 40px;background:var(--tile);font-size:15px}
+footer p{max-width:70ch;margin-bottom:8px}
+</style>
+<main class="in">
+<div class="bar"><input id="q" type="search" placeholder="Search, e.g. budget, cycle, donors" aria-label="Search slide types"><button class="txt" id="all" hidden>Show all thoughts</button><span id="n" role="status"></span><a class="btn" id="deck" target="_blank" rel="noopener" hidden>Download the library deck</a></div>
+<div id="out"></div><p id="none" hidden>Nothing matches. Try a different word, or show all thoughts.</p>
+</main>
+<footer><div class="in">
+<p><strong>Two ways to use a slide.</strong> Copy it from the library deck using the slide number, or open its card and copy a prompt that makes a new one from your details.</p>
+<p><strong>Nothing you type leaves this page.</strong> Prompts are put together in your browser from fixed text. Your entries are saved only on this device.</p>
+<p><strong>Color rule.</strong> Solid green goes on the one thing the audience should notice first. Everything else stays light green or gray.</p>
+</div></footer>
+<style>
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(1120px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);border-radius:14px;overflow:auto}
+dialog::backdrop{background:#0009}
+.top{display:flex;align-items:start;gap:12px;padding:18px 20px 12px}.top>div{flex:1}
+.top p{color:var(--soft)}
+#x{border:0;border-radius:8px;background:var(--tile);width:44px;height:44px;font-size:22px;line-height:1;cursor:pointer}
+.two{display:grid;gap:22px;padding:4px 20px 22px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.two h3{font-size:18px;font-weight:900;margin-bottom:4px}
+#im{width:100%;aspect-ratio:16/9;display:block;border-radius:8px;background:var(--tile)}
+.hint{font-size:14px;color:var(--soft);margin:6px 0 14px}
+.f{display:block;margin-bottom:12px;font-size:15px;font-weight:700}
+.f textarea,.f select,.f input{display:block;width:100%;margin-top:4px;border:0;border-radius:8px;background:var(--tile);padding:10px 12px;font-size:16px;font-weight:400;line-height:1.4;min-height:44px;resize:vertical}
+.r{display:grid;gap:0 12px}@media(min-width:480px){.r{grid-template-columns:1fr 1fr}}
+details{margin-top:4px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--green)}
+summary::before{content:"+";width:20px}details[open] summary::before{content:"–"}
+#theme{height:260px;font-size:14px}
+.ph{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;position:sticky;top:0;background:var(--bg);padding-block:6px 10px}
+.ph h3{flex:1;margin:0}
+pre{margin:0;background:var(--tile);border-radius:8px;padding:14px;font:14px/1.5 Lato,"Helvetica Neue",Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+pre mark{background:light-dark(#dce9cc,#3f5a22);color:inherit;border-radius:3px;padding:0 2px}
+</style>
+<dialog id="d" aria-labelledby="dt">
+<div class="top"><div><h2 id="dt"></h2><p id="dl"></p></div><button id="x" aria-label="Close">×</button></div>
+<div class="two"><div>
+<img id="im" alt=""><p class="hint" id="wh"></p>
+<h3>Your details</h3><p class="hint">Optional. Anything you leave blank stays in the prompt as a [bracket] to fill in later.</p>
+<div id="fs"></div>
+<div class="r"><label class="f">Design<select id="mode"></select></label><label class="f">What you want back<select id="fmt"></select></label></div>
+<details id="td"><summary>Theme guide</summary><p class="hint">Starts as the 180DC style. Replace it with a client's brand if you need to. It applies to every slide type.</p><label class="f" style="margin:0"><textarea id="theme" aria-label="Theme guide"></textarea></label><button class="txt" id="reset">Reset to the 180DC theme</button></details>
+</div><div>
+<div class="ph"><h3>Your prompt</h3><button class="txt" id="clear">Clear details</button><button class="btn" id="copy">Copy prompt</button></div>
+<pre id="p" tabindex="0"></pre>
+</div></div></dialog>
+<script src="config.js"></script><script src="types.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const all=CATS.flatMap(c=>c.types.map(t=>({...t,cat:c})));
+const COMMON=[['Client and project','Community food pantry, volunteer retention'],['Audience','Executive director and two board members']];
+const MODES={
+ match:['Match the library layout','Follow the layout described above closely.'],
+ fresh:['Fresh design, same idea','Keep the slide type and its logic, but design a new composition. Do not copy the layout above exactly. It must still be recognizable as this slide type within three seconds.'],
+ three:['Three different options','Give me three clearly different designs for this same slide. Option 1 follows the layout above closely. Options 2 and 3 use different compositions. Name each option and say in one line when it works best.']};
+const FMTS={
+ pptx:['PowerPoint file','Create an editable PowerPoint (.pptx) file. Use native text boxes, shapes, tables and charts, never a picture of the slide. If you cannot create files, give me a complete python-pptx script that builds it.'],
+ gs:['Google Slides script','Write a Google Apps Script that adds this slide to the open Google Slides presentation, using native text, shapes and tables. Tell me in three steps how to run it.'],
+ html:['Web preview (HTML)','Create one self-contained HTML file that shows the slide at 16:9. Use real text and inline SVG shapes.'],
+ plan:['Written plan only','Do not build the slide. Describe it so I can build it by hand: each element, its position and size in inches, its color, its font size and its exact text.']};
+const st={c:-1,q:'',id:'',v:{},mode:'match',fmt:'pptx',theme:CONFIG.theme},KEY='slide-picker-1';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');['v','mode','fmt','theme'].forEach(k=>{if(s[k])st[k]=s[k]})}catch(e){}
+if(!MODES[st.mode])st.mode='match';if(!FMTS[st.fmt])st.fmt='pptx';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:st.v,mode:st.mode,fmt:st.fmt,theme:st.theme}))}catch(e){}};
+const cur=()=>all.find(t=>t.id==st.id);
+const key=(t,l)=>COMMON.some(c=>c[0]==l)?'all/'+l:t.id+'/'+l;
+const fields=t=>[...COMMON,...(t.takeaway?[['Takeaway sentence',t.takeaway]]:[]),...t.fields];
+
+/* The prompt builder: fixed text plus the fields. Same inputs, same prompt, every time. */
+const build=t=>{
+ const val=([l,ex])=>{const v=(st.v[key(t,l)]||'').trim();return v||`[fill in, e.g. ${ex}]`},F=fields(t);
+ return `You are a presentation designer for a consulting team. Design one slide.
+
+SLIDE TYPE
+${t.name}: ${t.line}.
+Use it when the thought is: "${t.cat.thought}"
+
+LAYOUT
+${t.layout}
+
+CONTEXT
+${COMMON.map(f=>`- ${f[0]}: ${val(f)}`).join('\n')}
+
+CONTENT
+${F.slice(COMMON.length).map(f=>`- ${f[0]}: ${val(f)}`).join('\n')}
+
+DESIGN
+${MODES[st.mode][1]}
+
+THEME GUIDE
+${st.theme.trim()||'[Paste a theme guide: colors, fonts, spacing and logo rules]'}
+
+RULES
+- One message per slide.${t.takeaway?' Put the takeaway sentence directly under the title.':''}
+- Use only the facts I gave you. Never invent numbers, names, quotes or sources.
+- If any text above is still in [square brackets], ask me for it before you design. If I tell you to go ahead without it, keep a visible [placeholder] on the slide.
+- Keep text short. Use sentence fragments of 12 words or fewer inside shapes.
+- Nothing may overlap, run off the slide or shrink below the smallest size in the theme guide.
+- Check that all totals and percentages add up.
+
+OUTPUT
+${FMTS[st.fmt][1]}
+Then list anything you changed, assumed or left as a placeholder.`};
+const show=()=>{const t=cur();if(t)$('p').innerHTML=esc(build(t)).replace(/\[[^\[\]]*\]/g,m=>`<mark>${m}</mark>`)};
+
+const draw=()=>{
+ const w=st.q.toLowerCase().split(/\s+/).filter(Boolean);let n=0;
+ $('out').innerHTML=CATS.map((c,i)=>{if(st.c>=0&&st.c!=i)return'';
+  const h=c.types.filter(t=>w.every(x=>`${c.name} ${t.name} ${t.line} ${t.keywords}`.toLowerCase().includes(x)));n+=h.length;
+  return h.length?`<section><h2>${esc(c.name)}</h2><p>“${esc(c.thought)}”</p><div class="g">${h.map(t=>`<a class="card" href="#${t.id}"><svg viewBox="0 0 160 90" aria-hidden="true">${t.icon}</svg><h3>${esc(t.name)}</h3><p>${esc(t.line)}</p><div>Library slide ${t.n}</div></a>`).join('')}</div></section>`:''}).join('');
+ $('n').textContent=n+(n==1?' slide type':' slide types');$('none').hidden=n>0;$('all').hidden=st.c<0;
+ document.querySelectorAll('#th button').forEach((b,i)=>b.setAttribute('aria-pressed',i==st.c))};
+const form=()=>{const t=cur();$('fs').innerHTML=fields(t).map(([l,ex],i)=>`<label class="f">${esc(l)}<textarea rows="${ex.length>60?2:1}" id="f${i}" data-k="${esc(key(t,l))}" placeholder="${esc(ex)}">${esc(st.v[key(t,l)]||'')}</textarea></label>`).join('')};
+const open=id=>{const t=all.find(t=>t.id==id);if(!t){if($('d').open)$('d').close();return}
+ st.id=id;$('dt').textContent=t.name;$('dl').textContent=t.line;$('im').src=`img/${String(t.n).padStart(2,'0')}.webp`;$('im').alt=`Slide ${t.n} of the library deck: ${t.name}`;
+ $('wh').textContent=`Slide ${t.n} in the library deck. ${t.layout}`;form();show();if(!$('d').open)$('d').showModal();$('d').scrollTop=0};
+const shut=()=>{st.id='';history.replaceState(null,'',location.pathname+location.search)};
+
+$('th').innerHTML=CATS.map((c,i)=>`<button data-i="${i}" aria-pressed="false">“${esc(c.thought)}”<small>${esc(c.name)}</small></button>`).join('');
+const opt=(e,o)=>e.innerHTML=Object.entries(o).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');opt($('mode'),MODES);opt($('fmt'),FMTS);
+if(CONFIG.deckUrl){const d=$('deck');d.href=CONFIG.deckUrl;if(/\.pptx?($|\?)/i.test(CONFIG.deckUrl)){d.setAttribute('download','');d.removeAttribute('target');d.textContent='Download the library deck (.pptx)'}else{d.textContent='Open the library deck'}d.hidden=false}
+$('th').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.c=st.c==b.dataset.i?-1:+b.dataset.i;st.q=$('q').value='';draw();if(st.c>=0)document.querySelector('.bar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('all').onclick=()=>{st.c=-1;draw();$('q').focus()};
+$('q').oninput=e=>{st.q=e.target.value;if(st.q)st.c=-1;draw()};
+$('out').onclick=e=>{const a=e.target.closest('a.card');if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();const id=a.hash.slice(1);history.replaceState(null,'','#'+id);open(id)}};
+addEventListener('hashchange',()=>open(location.hash.slice(1)));
+$('fs').oninput=e=>{st.v[e.target.dataset.k]=e.target.value;save();show()};
+$('mode').onchange=e=>{st.mode=e.target.value;save();show()};$('fmt').onchange=e=>{st.fmt=e.target.value;save();show()};
+$('theme').oninput=e=>{st.theme=e.target.value;save();show()};
+$('reset').onclick=()=>{st.theme=$('theme').value=CONFIG.theme;save();show()};
+$('clear').onclick=()=>{fields(cur()).forEach(([l])=>delete st.v[key(cur(),l)]);save();form();show()};
+$('x').onclick=()=>$('d').close();$('d').onclose=shut;$('d').onclick=e=>{if(e.target==$('d'))$('d').close()};
+$('copy').onclick=async()=>{const b=$('copy');let ok=true;
+ try{await navigator.clipboard.writeText(build(cur()))}catch(e){const r=document.createRange();r.selectNodeContents($('p'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch(x){ok=false}}
+ b.textContent=ok?'Copied':'Selected, now press copy';clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='Copy prompt',2000)};
+const start=d=>{Object.assign(st,d||{});$('q').value=st.q;$('mode').value=st.mode;$('fmt').value=st.fmt;$('theme').value=st.theme;draw();open(st.id||location.hash.slice(1))};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...st}));draw();hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
