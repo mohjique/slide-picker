@@ -2,7 +2,7 @@
 // Edit the text here; the cards and prompts update by themselves.
 const CATS = [
  {
-  "name": "Framing",
+  "name": "Housekeeping",
   "thought": "They need the big picture before the detail.",
   "types": [
    {
@@ -92,7 +92,13 @@ const CATS = [
      ]
     ],
     "icon": "<rect x=\"10\" y=\"7\" width=\"14\" height=\"1.5\" rx=\"0\" fill=\"#74A33D\"/><rect x=\"10\" y=\"11\" width=\"34\" height=\"5\" rx=\"1\" fill=\"#6F7378\"/><rect x=\"47\" y=\"11\" width=\"28\" height=\"5\" rx=\"1\" fill=\"#74A33D\"/><rect x=\"10\" y=\"26\" width=\"8\" height=\"8\" rx=\"1\" fill=\"#74A33D\"/><rect x=\"25\" y=\"27\" width=\"58\" height=\"6\" rx=\"1\" fill=\"#6F7378\"/><circle cx=\"102\" cy=\"30\" r=\"2\" fill=\"#6F7378\"/><circle cx=\"108\" cy=\"30\" r=\"2\" fill=\"#6F7378\"/><circle cx=\"114\" cy=\"30\" r=\"2\" fill=\"#6F7378\"/><rect x=\"10\" y=\"40\" width=\"8\" height=\"8\" rx=\"1\" fill=\"#74A33D\"/><rect x=\"25\" y=\"41\" width=\"46\" height=\"6\" rx=\"1\" fill=\"#6F7378\"/><circle cx=\"102\" cy=\"44\" r=\"2\" fill=\"#6F7378\"/><circle cx=\"108\" cy=\"44\" r=\"2\" fill=\"#6F7378\"/><circle cx=\"114\" cy=\"44\" r=\"2\" fill=\"#6F7378\"/><rect x=\"10\" y=\"54\" width=\"8\" height=\"8\" rx=\"1\" fill=\"#74A33D\"/><rect x=\"25\" y=\"55\" width=\"64\" height=\"6\" rx=\"1\" fill=\"#6F7378\"/><circle cx=\"102\" cy=\"58\" r=\"2\" fill=\"#6F7378\"/><circle cx=\"108\" cy=\"58\" r=\"2\" fill=\"#6F7378\"/><circle cx=\"114\" cy=\"58\" r=\"2\" fill=\"#6F7378\"/><rect x=\"10\" y=\"68\" width=\"8\" height=\"8\" rx=\"1\" fill=\"#74A33D\"/><rect x=\"25\" y=\"69\" width=\"52\" height=\"6\" rx=\"1\" fill=\"#6F7378\"/><circle cx=\"102\" cy=\"72\" r=\"2\" fill=\"#6F7378\"/><circle cx=\"108\" cy=\"72\" r=\"2\" fill=\"#6F7378\"/><circle cx=\"114\" cy=\"72\" r=\"2\" fill=\"#6F7378\"/>"
-   },
+   }
+  ]
+ },
+ {
+  "name": "Breaking down the problem",
+  "thought": "I need to pin down what's really going on.",
+  "types": [
    {
     "n": 5,
     "id": "situation-complication-resolution",
@@ -116,13 +122,7 @@ const CATS = [
      ]
     ],
     "icon": "<rect x=\"10\" y=\"7\" width=\"14\" height=\"1.5\" rx=\"0\" fill=\"#74A33D\"/><rect x=\"10\" y=\"11\" width=\"34\" height=\"5\" rx=\"1\" fill=\"#6F7378\"/><rect x=\"47\" y=\"11\" width=\"28\" height=\"5\" rx=\"1\" fill=\"#74A33D\"/><rect x=\"10\" y=\"26\" width=\"38\" height=\"50\" rx=\"3\" fill=\"#DDDBD2\"/><circle cx=\"23\" cy=\"51\" r=\"2\" fill=\"#6F7378\"/><circle cx=\"29\" cy=\"51\" r=\"2\" fill=\"#6F7378\"/><circle cx=\"35\" cy=\"51\" r=\"2\" fill=\"#6F7378\"/><rect x=\"61\" y=\"26\" width=\"38\" height=\"50\" rx=\"3\" fill=\"#CFE0B8\"/><circle cx=\"74\" cy=\"51\" r=\"2\" fill=\"#6F7378\"/><circle cx=\"80\" cy=\"51\" r=\"2\" fill=\"#6F7378\"/><circle cx=\"86\" cy=\"51\" r=\"2\" fill=\"#6F7378\"/><rect x=\"112\" y=\"26\" width=\"38\" height=\"50\" rx=\"3\" fill=\"#74A33D\"/><circle cx=\"125\" cy=\"51\" r=\"2\" fill=\"#FFFBF2\"/><circle cx=\"131\" cy=\"51\" r=\"2\" fill=\"#FFFBF2\"/><circle cx=\"137\" cy=\"51\" r=\"2\" fill=\"#FFFBF2\"/><path d=\"M51 46l7 5-7 5zM102 46l7 5-7 5z\" fill=\"#6F7378\"/>"
-   }
-  ]
- },
- {
-  "name": "Diagnosing",
-  "thought": "I need to pin down what's really going on.",
-  "types": [
+   },
    {
     "n": 6,
     "id": "smart-problem",
